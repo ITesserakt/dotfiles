@@ -1,4 +1,10 @@
-{ self, lib, inputs, ... }: {
+{
+  self,
+  lib,
+  inputs,
+  ...
+}:
+{
   flake.nixosConfigurations.albuquerque = lib.nixosSystem {
     modules = with self.nixosModules; [
       albuquerque
@@ -28,7 +34,10 @@
     };
     networking.hostName = "albuquerque";
 
-    nix.settings.trusted-users = [ "@wheel" "nixremote" ];
+    nix.settings.trusted-users = [
+      "@wheel"
+      "nixremote"
+    ];
 
     boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
     nix.settings.extra-platforms = [ "aarch64-linux" ];
@@ -37,6 +46,10 @@
       automatic = true;
       dates = "weekly";
       persistent = true;
+    };
+
+    environment.sessionVariables = {
+      DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = 1;
     };
   };
 }

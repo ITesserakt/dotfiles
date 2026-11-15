@@ -1,4 +1,10 @@
-{ self, config, inputs, ... }: {
+{
+  self,
+  config,
+  inputs,
+  ...
+}:
+{
   flake.nixosModules.albuquerque = { pkgs, ... }: {
     users.users.mars = {
       isNormalUser = true;
