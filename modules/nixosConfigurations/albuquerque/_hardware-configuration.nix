@@ -22,15 +22,6 @@
     fsType = "ext4";
   };
 
-  fileSystems."/home/mars" = {
-    device = "/dev/disk/by-uuid/3fe52c68-93f5-465a-b761-abe9073ec391";
-    fsType = "btrfs";
-    options = [
-      "compress=zstd:11"
-      "noatime"
-    ];
-  };
-
   swapDevices = [
     { device = "/dev/disk/by-uuid/dc362cbd-4b74-479a-8a47-0d047eca0f44"; }
   ];
