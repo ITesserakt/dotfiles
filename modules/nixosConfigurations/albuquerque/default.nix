@@ -51,5 +51,9 @@
     environment.sessionVariables = {
       DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = 1;
     };
+
+    environment.systemPackages = with pkgs; [
+      clang
+    ];
   };
 }
