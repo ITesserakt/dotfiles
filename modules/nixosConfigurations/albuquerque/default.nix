@@ -55,5 +55,17 @@
     environment.systemPackages = with pkgs; [
       clang
     ];
+
+    users.users.nixremote = {
+      createHome = true;
+      description = "User for remote nix builds";
+      isSystemUser = true;
+      useDefaultShell = true;
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILJMVUbTJOaZLT2yHgip66q3ohdA4vNiobd9RA5R/Em2 apfel@MacBook-Air-Vladimir.local"
+      ];
+      group = "nixremote";
+    };
+    users.groups.nixremote = {};
   };
 }
