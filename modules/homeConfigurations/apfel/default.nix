@@ -46,6 +46,7 @@
       nix-search-tv
       nushell
       oh-my-posh
+      omnivm
       spotify
       stylix
       syncthing
