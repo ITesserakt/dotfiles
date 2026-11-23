@@ -59,5 +59,12 @@
     homebrew.enable = true;
     homebrew.enableFishIntegration = true;
     homebrew.onActivation.cleanup = "zap";
+    homebrew.casks = [
+      "writronic/tap/macursor"
+      "vk-messenger"
+    ];
+    homebrew.masApps = {
+      "LivePDFViewer" = 1477861108;
+    };
   };
 }
