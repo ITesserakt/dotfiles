@@ -4,7 +4,7 @@
       distributedBuilds = true;
       buildMachines = [
         {
-          hostName = "100.97.251.70";
+          hostName = "100.68.130.72";
           sshUser = "nixremote";
           systems = [
             "x86_64-linux"
