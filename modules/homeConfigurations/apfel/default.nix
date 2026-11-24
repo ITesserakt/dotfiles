@@ -46,7 +46,6 @@
       nix-search-tv
       nushell
       oh-my-posh
-      omnivm
       spotify
       stylix
       syncthing
@@ -75,6 +74,7 @@
       home.packages = with pkgs; [
         obsidian
         zotero
+        omniwm
       ];
     };
 }

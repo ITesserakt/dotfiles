@@ -18,48 +18,6 @@
     stylix.targets.zed.fonts.override.monospace.name = "Monaspace Krypton Frozen";
     programs.zed-editor.userSettings.buffer_font_size = lib.mkForce 13;
 
-    programs.omnivm.settings = {
-      appearance.mode = "automatic";
-      appearance.tabRailAppIcons = false;
-
-      borders.enabled = false;
-      clipboard.historyEnabled = false;
-
-      focus = {
-        followsMouse = false;
-        raiseOnMouseFocus = false;
-        moveMouseToFocusedWindow = false;
-      };
-
-      gaps.size = 8.0;
-      gaps.fullscreenUsesOuterGaps = false;
-
-      general = {
-        animationSpeed = 1.0;
-        animationsEnabled = true;
-        defaultLayoutType = "niri";
-        hotkeysEnabled = true;
-        ipcEnabled = false;
-        updateChecksEnabled = false;
-      };
-
-      island.enabled = false;
-      mouseWarp.enabled = true;
-
-      niri = {
-        allowOverscroll = false;
-        centerFocusedColumn = "onOverflow";
-        defaultContainerPrimarySpan = 0.6;
-        edgeGaps = true;
-        infiniteLoop = false;
-      };
-
-      overview = {
-        enabled = true;
-        zoom = 0.5;
-      };
-
-      quakeTerminal.enabled = false;
-    };
+    programs.omniwm.settings = ./omniwm.toml;
   };
 }
