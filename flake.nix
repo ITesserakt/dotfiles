@@ -44,7 +44,7 @@
     };
     nix-index = {
       url = "github:nix-community/nix-index";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-apple-silicon.url = "github:nix-community/nixos-apple-silicon";
     nixos-box64-binfmt = {
