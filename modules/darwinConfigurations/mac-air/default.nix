@@ -65,6 +65,7 @@
     ];
     homebrew.masApps = {
       "LivePDFViewer" = 1477861108;
+      "Windows App" = 1295203466;
     };
   };
 }
