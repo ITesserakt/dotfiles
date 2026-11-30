@@ -24,7 +24,7 @@
 
       settings = {
         extra-substituters = [
-          "ssh-ng://100.97.251.70"
+          "ssh://100.68.130.72"
         ];
 
         fallback = true;
