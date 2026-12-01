@@ -52,9 +52,9 @@
       DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = 1;
     };
 
-    environment.systemPackages = with pkgs; [
-      clang
-    ];
+    programs.direnv.enable = true;
+    programs.direnv.nix-direnv.enable = true;
+    programs.direnv.silent = true;
 
     users.users.nixremote = {
       createHome = true;
