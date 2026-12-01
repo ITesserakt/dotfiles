@@ -93,6 +93,7 @@
         self.packages.${pkgs.stdenv.hostPlatform.system}.balatro
         ollama
         graphite
+        jetbrains-toolbox
       ];
     };
 }
