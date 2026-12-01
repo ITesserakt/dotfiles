@@ -49,6 +49,7 @@
       helix
       hyprland
       kitty
+      niri
       nix-index
       nix-search-tv
       noctalia-shell_v5
