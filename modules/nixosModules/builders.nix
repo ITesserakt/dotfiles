@@ -12,10 +12,9 @@
           ];
           protocol = "ssh-ng";
           maxJobs = 2;
-          speedFactor = 2;
+          speedFactor = 0.25;
           supportedFeatures = [
             "nixos-test"
-            "benchmark"
             "kvm"
             "big-parallel"
           ];
