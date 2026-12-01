@@ -1,7 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    stable-nixpkgs.url = "github:NixOS/nixpkgs/8c50a710ddca43d7a530fb805ad55bde8d0141c5";
+    stable-nixpkgs.url = "github:NixOS/nixpkgs/release-26.11";
     nightly-nixpkgs.url = "github:NixOS/nixpkgs/master";
 
     import-tree.url = "github:vic/import-tree";
