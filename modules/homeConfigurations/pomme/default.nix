@@ -31,10 +31,6 @@
         (self.meta.mkOverlay (
           { stable, ... }: {
             libreoffice-qt = stable.libreoffice-qt;
-            zotero =
-              (import (builtins.getFlake "github:NixOS/nixpkgs/44a91898084f46797b5fac650c7e8c9ac38c43d4") {
-                system = "aarch64-darwin";
-              }).zotero;
           }
         ))
       ];
@@ -92,8 +88,11 @@
         wf-recorder
         self.packages.${pkgs.stdenv.hostPlatform.system}.balatro
         ollama
-        graphite
+        # graphite
         jetbrains-toolbox
+      ];
+      nixpkgs.config.permittedInsecurePackages = [
+        "firefox-esr-140-bin-unwrapped-140.17.0esr"
       ];
     };
 }
