@@ -11,7 +11,7 @@
             "aarch64-linux"
           ];
           protocol = "ssh-ng";
-          maxJobs = 10;
+          maxJobs = 2;
           speedFactor = 2;
           supportedFeatures = [
             "nixos-test"
@@ -24,7 +24,7 @@
 
       settings = {
         extra-substituters = [
-          "ssh://100.68.130.72"
+          "ssh-ng://nixremote@100.68.130.72"
         ];
 
         fallback = true;
