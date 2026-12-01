@@ -18,7 +18,7 @@
     ];
   };
 
-  flake.nixosModules.albuquerque = { pkgs, ... }: {
+  flake.nixosModules.albuquerque = { pkgs, config, ... }: {
     imports = [
       inputs.nixos-wsl.nixosModules.default
       ./_hardware-configuration.nix
@@ -63,9 +63,12 @@
       useDefaultShell = true;
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILJMVUbTJOaZLT2yHgip66q3ohdA4vNiobd9RA5R/Em2 apfel@MacBook-Air-Vladimir.local"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFDYlye1MjQ/N52Zt52No2UafXkxpqsCOm6ZsLr9BQFL pomme@nixos"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDC31k8LBBqMZ/CddwgfDGtXBwkYa7+/UcGIwhMNr/ge root@nixos"
       ];
       group = "nixremote";
     };
+    users.users.mars.openssh.authorizedKeys.keys = config.users.users.nixremote.openssh.authorizedKeys.keys;
     users.groups.nixremote = {};
   };
 }
