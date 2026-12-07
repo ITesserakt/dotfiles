@@ -1762,11 +1762,11 @@
         "systems": "systems_8"
       },
       "locked": {
-        "lastModified": 1796042406,
-        "narHash": "sha256-jHNaaLmInwosZzGK4J62c1xuKQOQX4VG7Qlz4iU7iX4=",
+        "lastModified": 1796189561,
+        "narHash": "sha256-m3Bi+rk2IS0zSBxDXeLNTumaYJKDU7aPNL3ab3TPiWc=",
         "owner": "vicinaehq",
         "repo": "vicinae",
-        "rev": "41e761197ddf9d9b1d415d82094165a4531d117b",
+        "rev": "ff0a1db48bb809abc696432a4f052da7a1a8ddb7",
         "type": "github"
       },
       "original": {

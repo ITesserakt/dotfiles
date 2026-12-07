@@ -125,5 +125,7 @@
       services.tuned.enable = true;
 
       nix.settings.max-jobs = 2;
+
+      services.gnome.gnome-keyring.enable = true;
     };
 }
