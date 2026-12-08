@@ -18,7 +18,7 @@
     };
 
   flake.homeConfigurations.local = inputs.home-manager.lib.homeManagerConfiguration {
-    pkgs = import inputs.nixpkgs {
+    pkgs = import inputs.stable-nixpkgs {
       system = "x86_64-linux";
       allowUnfree = true;
     };
