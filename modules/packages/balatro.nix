@@ -1,14 +1,10 @@
-{
+{ inputs, ... }: {
   perSystem = { pkgs, ... }: {
     packages.balatro = pkgs.stdenv.mkDerivation {
       pname = "balatro";
       version = "1.0.1o-FULL";
 
-      src = builtins.fetchurl {
-        url = "https://files.catbox.moe/oo7sdm.love";
-        name = "balatro.love";
-        sha256 = "sha256:1rr2mi74ibx7n662cvwngbrm0wlpayl3qkpwi2psgk7jzf97iff7";
-      };
+      src = inputs.balatro;
 
       dontUnpack = true;
 

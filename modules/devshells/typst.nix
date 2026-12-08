@@ -1,4 +1,4 @@
-{
+{ inputs, ... }: {
   perSystem =
     {
       pkgs,
@@ -27,26 +27,7 @@
             in
             pkgs.linkFarm name linkFarmEntries;
 
-          typst-bmstu-report = pkgs.fetchFromGitHub {
-            owner = "ITesserakt";
-            repo = "typst-bmstu-report";
-            rev = "master";
-            sha256 = "sha256-krmYmznnXqBAU0rNYO57iWbfmJFHSHmVOKvV/EYgWB8=";
-          };
-
-          typst-bmstu-presentation = pkgs.fetchFromGitHub {
-            owner = "ITesserakt";
-            repo = "typst-bmstu-presentation";
-            rev = "8617da85f4b777f3110933e2ef7de7da327274d5";
-            sha256 = "sha256-LPdxZuVFEQc41pCqB5HxoVCUfxkD8t4TLyWWSEpiTOE=";
-          };
-
-          typst-bmstu-thesis = pkgs.fetchFromGitHub {
-            owner = "ITesserakt";
-            repo = "typst-bmstu-thesis";
-            rev = "5d54ba6201dda8cbb3871bf388a60b7b99f2e95c";
-            sha256 = "sha256-fXNRL3RLZWym6+mrTqq/LKQ1DcblIn6QgT84NE5zoUM=";
-          };
+          inherit (inputs) typst-bmstu-report typst-bmstu-presentation typst-bmstu-thesis;
 
           mkTypstPackage = name: input: {
             inherit name input;

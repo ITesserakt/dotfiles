@@ -1,10 +1,10 @@
 {
   self,
-  lib,
+  inputs,
   ...
 }:
 {
-  flake.nixosConfigurations.mac-air = lib.nixosSystem {
+  flake.nixosConfigurations.mac-air = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       appimage
       asahi
@@ -25,6 +25,7 @@
       pomme
       stylix
       tailscale
+      tack
       toshy-emulation
     ];
   };
@@ -57,7 +58,6 @@
             {
               stdenv,
               lib,
-              fetchFromGitHub,
               buildLinux,
               linuxPackagesFor,
               _kernelPatches ? [ ],
@@ -70,12 +70,7 @@
                 modDirVersion = "7.3.6";
                 extraMeta.branch = "7.3";
 
-                src = fetchFromGitHub {
-                  owner = "AsahiLinux";
-                  repo = "linux";
-                  rev = "9a061483cf323c684afd3a23aa2a98f978fdb939";
-                  sha256 = "sha256-wBQPObg1zGzpVf3uvhugOeryaCNJT7zX4ImsK2UMyXo=";
-                };
+                src = inputs.asahi-linux_fairydust;
 
                 kernelPatches = [
                   {
@@ -106,11 +101,7 @@
         };
 
       hardware.asahi = {
-        peripheralFirmwareDirectory = fetchTarball {
-          url = "https://files.catbox.moe/xmujnw.xz";
-          name = "firmware";
-          sha256 = "sha256:1hhklc3m99l2xdqxl6imqkhihwpc18qrr2hddnxyfqa77xa906jr";
-        };
+        peripheralFirmwareDirectory = inputs.asahi-peripheral;
         extractPeripheralFirmware = true;
       };
       hardware.sensor.iio.enable = true;

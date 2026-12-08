@@ -1,6 +1,6 @@
-{ self, lib, ... }:
+{ self, inputs, ... }:
 {
-  flake.nixosConfigurations.redmi = lib.nixosSystem {
+  flake.nixosConfigurations.redmi = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       appimage
       auto-cpufreq

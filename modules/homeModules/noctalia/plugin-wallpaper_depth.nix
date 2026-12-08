@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ self, inputs, ... }: {
   flake.homeModules.noctalia_wallpaper-depth =
     { pkgs, ... }:
     self.meta.mkNoctaliaPlugin {
@@ -6,16 +6,19 @@
       extraDataFiles =
         let
           modelRevision = "4472b7362082ad9968fee890ca0f1e5aca36b93d";
-          modelSha256 = "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c";
-          model = pkgs.fetchurl {
-            name = "depth-anything-v2-small";
-            url = "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/${modelRevision}/onnx/model.onnx?download=true";
-            sha256 = modelSha256;
-          };
-          modelSizeDrv = pkgs.runCommand "depth-anything-v2-small_size" { } ''
-            ${pkgs.busybox}/bin/stat -c %s ${model} > $out
-          '';
+
+          modelSha256Drv = pkgs.runCommand "depth-anything-v2-small_sha256" {
+            nativeBuildInputs = [ pkgs.coreutils ];
+          } "sha256sum -z ${model} | head -c 64 > $out";
+          modelSha256 = builtins.readFile modelSha256Drv;
+
+          model = inputs.depth-anything-v2-small;
+
+          modelSizeDrv = pkgs.runCommand "depth-anything-v2-small_size" {
+            nativeBuildInputs = [ pkgs.busybox ];
+          } "stat -c %s ${model} > $out";
           modelSize = builtins.fromJSON (builtins.readFile modelSizeDrv);
+
           python = pkgs.python314.withPackages (
             p: with p; [
               numpy

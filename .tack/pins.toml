@@ -1,0 +1,166 @@
+[shorturls]
+
+[all_follow]
+nixpkgs     = "nixpkgs"
+flake-parts = "flake-parts"
+
+[omit_inputs]
+
+[signers]
+
+[tack]
+recomposable = true
+
+[inputs]
+
+[inputs.asahi-linux_fairydust]
+url = "github:AsahiLinux/linux"
+frozen = "9a061483cf323c684afd3a23aa2a98f978fdb939"
+type = "fetch"
+
+[inputs.devshell]
+url = "github:numtide/devshell"
+
+[inputs.driftwm]
+url = "github:malbiruk/driftwm"
+tag = "v{version}"
+
+[inputs.fenix]
+url = "github:nix-community/fenix"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.gaze]
+url = "github:GunduLabs/gaze"
+tag = "v{version}"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager"
+
+[inputs.hyprland]
+url = "github:hyprwm/Hyprland"
+tag = "v{version}"
+
+[inputs.import-tree]
+url = "github:vic/import-tree"
+
+[inputs.mac-app-util]
+url = "github:hraban/mac-app-util"
+
+[inputs.microvm]
+url = "github:microvm-nix/microvm.nix"
+
+[inputs.nightly-nixpkgs]
+url = "github:NixOS/nixpkgs/master"
+
+[inputs.nix-darwin]
+url = "github:nix-darwin/nix-darwin"
+
+[inputs.nixos-apple-silicon]
+url = "github:nix-community/nixos-apple-silicon"
+exclude_follow = ["*"]
+frozen = "be2dce4c7c1b027832567e1d18a31702d2a20979"
+
+[inputs.nixos-box64-binfmt]
+url = "github:Yeshey/nixos-box64-binfmt"
+
+[inputs.nixos-wsl]
+url = "github:nix-community/NixOS-WSL"
+
+[inputs.nixpkgs]
+# url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
+frozen = "e713fda5ec9fad59317d86214b1ee646a11896ea"
+
+[inputs.noctalia-greeter]
+url = "github:noctalia-dev/noctalia-greeter"
+
+[inputs.noctalia-plugins]
+url = "github:noctalia-dev/official-plugins"
+type = "fetch"
+
+[inputs.noctalia]
+url = "github:noctalia-dev/noctalia-shell/legacy-v4"
+
+[inputs.noctalia_v5]
+url = "github:noctalia-dev/noctalia-shell"
+tag = "v{version}"
+exclude_follow = ["nixpkgs"]
+
+[inputs.nvs]
+url = "github:jeff-hykin/nix_version_search_cli"
+frozen = "59646623bfb379c09d06045e0aeefc3f614ddf22"
+exclude_follow = ["nixpkgs"]
+
+[inputs.spicetify-nix]
+url = "github:Gerg-L/spicetify-nix"
+
+[inputs.stable-nixpkgs]
+url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
+
+[inputs.stylix]
+url = "github:danth/stylix"
+
+[inputs.vicinae]
+url = "github:vicinaehq/vicinae"
+tag = "v{version}"
+
+[inputs.zen-browser]
+url = "github:0xc000022070/zen-browser-flake"
+follows = { home-manager = "home-manager" }
+
+[inputs.depth-anything-v2-small]
+url = "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/4472b7362082ad9968fee890ca0f1e5aca36b93d/onnx/model.onnx"
+type = "fixed"
+
+[inputs.asahi-peripheral]
+url = "https://files.catbox.moe/xmujnw.xz"
+type = "fixed"
+unpack = "tarball"
+
+[inputs.nu_plugin_clipboard]
+url = "github:FMotalleb/nu_plugin_clipboard"
+tag = "v{version}"
+type = "fetch"
+
+[inputs.sddm-astronaut-theme]
+url = "github:Keyitdev/sddm-astronaut-theme"
+frozen = true
+type = "fetch"
+
+[inputs.termplot]
+url = "github:identellica/termplot"
+tag = "v{version}"
+type = "fetch"
+frozen = "857b9761d7ca63986493b0aaafef041f40ddf06d"
+
+[inputs.test-vkr]
+url = "http://vkr.bmstu.ru/TestVkr.exe"
+type = "fetch"
+
+[inputs.wayshot]
+url = "github:waycrate/wayshot"
+type = "fetch"
+frozen = "100dff71d690749715861228e6adcda8dede4190"
+tag = "v{version}"
+
+[inputs.balatro]
+url = "https://files.catbox.moe/oo7sdm.love"
+type = "fixed"
+
+[inputs.auf]
+url = "github:ITesserakt/auf"
+type = "fetch"
+
+[inputs.typst-bmstu-report]
+url = "github:ITesserakt/typst-bmstu-report"
+type = "fetch"
+
+[inputs.typst-bmstu-presentation]
+url = "github:ITesserakt/typst-bmstu-presentation"
+type = "fetch"
+
+[inputs.typst-bmstu-thesis]
+url = "github:ITesserakt/typst-bmstu-thesis"
+type = "fetch"

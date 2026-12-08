@@ -1,11 +1,10 @@
 {
   self,
-  lib,
   inputs,
   ...
 }:
 {
-  flake.nixosConfigurations.microVM = lib.nixosSystem {
+  flake.nixosConfigurations.microVM = inputs.nixpkgs.lib.nixosSystem {
     system = "aarch64-linux";
     modules = with self.nixosModules; [
       btrfs

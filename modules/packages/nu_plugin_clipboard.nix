@@ -1,4 +1,4 @@
-{
+{ inputs, ... }: {
   perSystem =
     {
       pkgs,
@@ -10,12 +10,7 @@
           version = pkgs.nushell.version;
         in
         pkgs.rustPackages.rustPlatform.buildRustPackage {
-          src = pkgs.fetchFromGitHub {
-            owner = "FMotalleb";
-            repo = "nu_plugin_clipboard";
-            rev = "v${version}";
-            sha256 = "sha256-9SFQJJun/7Ze3+P4zNJu+U5VOjQiM5VfPieu+2fNIXA=";
-          };
+          src = inputs.nu_plugin_clipboard;
           name = "nu_plugin_clipboard";
           inherit version;
 

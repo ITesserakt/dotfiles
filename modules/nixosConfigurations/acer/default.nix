@@ -1,5 +1,5 @@
-{ self, lib, ... }: {
-  flake.nixosConfigurations.acer = lib.nixosSystem {
+{ self, inputs, ... }: {
+  flake.nixosConfigurations.acer = inputs.stable-nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       acer
       base

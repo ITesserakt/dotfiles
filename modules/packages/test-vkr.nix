@@ -1,4 +1,4 @@
-{
+{ inputs, ... }: {
   perSystem =
     { pkgs, ... }:
     let
@@ -6,10 +6,7 @@
         inherit (pkgs.lib) makeBinPath;
       };
       pname = "test-vkr";
-      src = builtins.fetchurl {
-        url = "http://vkr.bmstu.ru/TestVkr.exe";
-        sha256 = "sha256:1jxq12hj8410wsa673vb3snallxwyx025snj2dlikvn7qkmkrd0b";
-      };
+      src = inputs.test-vkr;
     in
     with pkgs;
     {

@@ -1,4 +1,4 @@
-{
+{ inputs, ... }: {
   perSystem =
     {
       pkgs,
@@ -9,12 +9,7 @@
         pname = "nu_plugin_termplot";
         version = "0.1.21";
 
-        src = pkgs.fetchFromGitHub {
-          owner = "identellica";
-          repo = "termplot";
-          rev = "v0.1.21";
-          sha256 = "sha256-UhHwoz+OoJWmG6ytZ4CmAKJ58KCi7sqf/QkiWXLSkbM=";
-        };
+        src = inputs.termplot;
 
         nativeBuildInputs = with pkgs; [
           nodejs

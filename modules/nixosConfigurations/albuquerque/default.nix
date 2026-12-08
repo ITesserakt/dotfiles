@@ -1,11 +1,10 @@
 {
   self,
-  lib,
   inputs,
   ...
 }:
 {
-  flake.nixosConfigurations.albuquerque = lib.nixosSystem {
+  flake.nixosConfigurations.albuquerque = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       albuquerque
       base
@@ -18,7 +17,7 @@
     ];
   };
 
-  flake.nixosModules.albuquerque = { pkgs, config, ... }: {
+  flake.nixosModules.albuquerque = { config, ... }: {
     imports = [
       inputs.nixos-wsl.nixosModules.default
       ./_hardware-configuration.nix
@@ -68,7 +67,8 @@
       ];
       group = "nixremote";
     };
-    users.users.mars.openssh.authorizedKeys.keys = config.users.users.nixremote.openssh.authorizedKeys.keys;
-    users.groups.nixremote = {};
+    users.users.mars.openssh.authorizedKeys.keys =
+      config.users.users.nixremote.openssh.authorizedKeys.keys;
+    users.groups.nixremote = { };
   };
 }

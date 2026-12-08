@@ -1,4 +1,4 @@
-{
+{ inputs, ... }: {
   perSystem =
     { pkgs, ... }:
     {
@@ -6,12 +6,7 @@
         pname = "sddm-astronaut-theme";
         version = "1.2";
 
-        src = pkgs.fetchFromGitHub {
-          owner = "Keyitdev";
-          repo = "sddm-astronaut-theme";
-          rev = "master";
-          sha256 = "sha256-+94WVxOWfVhIEiVNWwnNBRmN+d1kbZCIF10Gjorea9M=";
-        };
+        src = inputs.sddm-astonaut-theme;
 
         dontWrapQtApps = true;
         propagatedBuildInputs = with pkgs.kdePackages; [

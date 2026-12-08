@@ -1,14 +1,9 @@
-{
+{ inputs, ... }: {
   perSystem =
     { pkgs, ... }:
     let
       version = "1.5.0";
-      wayshot-src = pkgs.fetchFromGitHub {
-        owner = "waycrate";
-        repo = "wayshot";
-        rev = "v${version}";
-        sha256 = "sha256-sbY3h3FoWxDmxSng9YvYpt3kyasVJGsykYC/7tblFn8=";
-      };
+      wayshot-src = inputs.wayshot;
     in
     {
       packages.wayshot = pkgs.rustPlatform.buildRustPackage {
