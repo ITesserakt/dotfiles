@@ -16,7 +16,7 @@
       # driftwm
       extra-substituters
       filesystem
-      gaze
+      # gaze
       hyprland
       mac-air
       nh
@@ -66,8 +66,8 @@
               kernel = buildLinux {
                 inherit stdenv lib;
                 pname = "linux-asahi-fairydust";
-                version = "7.3.6";
-                modDirVersion = "7.3.6";
+                version = "7.3.8";
+                modDirVersion = "7.3.8";
                 extraMeta.branch = "7.3";
 
                 src = inputs.asahi-linux_fairydust;
