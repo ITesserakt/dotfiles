@@ -17,10 +17,10 @@
           "video"
           "uinput"
         ];
-        shell = pkgs.fish;
+        shell = pkgs.nushell;
       };
 
-      programs.fish.enable = true;
+      # programs.fish.enable = true;
     };
 
   flake.homeConfigurations.pomme = inputs.home-manager.lib.homeManagerConfiguration {
@@ -44,11 +44,12 @@
       direnv
       eza
       fish
+      ghostty
       git
       gnome
       helix
       hyprland
-      kitty
+      # kitty
       niri
       nix-index
       nix-search-tv
@@ -88,10 +89,11 @@
         zotero
         wf-recorder
         self.packages.${pkgs.stdenv.hostPlatform.system}.balatro
-        ollama
+        # ollama
         # graphite
         jetbrains-toolbox
       ];
+      # zotero needs this
       nixpkgs.config.permittedInsecurePackages = [
         "firefox-esr-140-bin-unwrapped-140.17.0esr"
       ];
