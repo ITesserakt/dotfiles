@@ -17,7 +17,7 @@
       programs.fish.enable = true;
     };
 
-  flake.homeConfigurations.local = inputs.home-manager.lib.homeManagerConfiguration {
+  flake.homeConfigurations.local = inputs.stable-home-manager.lib.homeManagerConfiguration {
     pkgs = import inputs.stable-nixpkgs {
       system = "x86_64-linux";
       allowUnfree = true;
