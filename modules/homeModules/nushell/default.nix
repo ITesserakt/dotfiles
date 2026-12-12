@@ -29,8 +29,14 @@
         environmentVariables = config.home.sessionVariables // {
           # nushell somehow removes this var
           NH_FLAKE = "github:ITesserakt/dotfiles";
-          SSH_AUTH_SOCK = if config.services.ssh-agent.enable then "$XDG_RUNTIME_DIR/ssh-agent.socket" else null;
+          SSH_AUTH_SOCK =
+            if config.services.ssh-agent.enable then "$XDG_RUNTIME_DIR/ssh-agent.socket" else null;
         };
+
+        extraConfig = # nu
+          ''
+            $env.config.hooks.command_not_found = source ${pkgs.nix-index}/etc/profile.d/command-not-found.nu
+          '';
       };
 
       home.file =

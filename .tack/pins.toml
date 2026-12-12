@@ -85,6 +85,7 @@ group = "general"
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
 group = "general"
+frozen = true
 
 [inputs.noctalia-greeter]
 url = "github:noctalia-dev/noctalia-greeter"
@@ -199,3 +200,6 @@ group = "typst"
 url = "github:ITesserakt/typst-bmstu-thesis"
 type = "fetch"
 group = "typst"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"

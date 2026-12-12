@@ -4,7 +4,6 @@
     {
       home.packages = with pkgs; [
         nixpkgs-fmt
-        comma
         nixd
         nil
       ];

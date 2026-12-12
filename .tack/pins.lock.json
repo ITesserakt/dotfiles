@@ -17,6 +17,7 @@
     "microvm": "github:microvm-nix/microvm.nix",
     "nightly-nixpkgs": "github:NixOS/nixpkgs/master",
     "nix-darwin": "github:nix-darwin/nix-darwin",
+    "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-apple-silicon": "github:nix-community/nixos-apple-silicon",
     "nixos-box64-binfmt": "github:Yeshey/nixos-box64-binfmt",
     "nixos-wsl": "github:nix-community/NixOS-WSL",
@@ -195,6 +196,15 @@
     "rev": "e87288a41938a084dc87b761627fcff734fe8eb1",
     "narHash": "sha256-UDbZeGnNNjHPmTHEBTT4+g99kAHvrhlDXXa0uiOWQ3w=",
     "lastModified": 1796818278,
+    "public": true
+  },
+  "nix-index-database": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-index-database",
+    "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
+    "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
+    "lastModified": 1796554698,
     "public": true
   },
   "nixos-apple-silicon": {

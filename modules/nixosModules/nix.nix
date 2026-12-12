@@ -1,5 +1,9 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.nix = args: {
+    imports = [
+      inputs.nix-index-database.nixosModules.nix-index
+    ];
+    
     documentation.nixos.enable = false;
     system.autoUpgrade.enable = false;
 
@@ -19,5 +23,8 @@
 
     nix.nixPath = [ "nixpkgs=${args.config.nixpkgs.flake.source}" ];
     nix.channel.enable = false;
+
+    programs.nix-index-database.enable = true;
+    programs.nix-index-database.comma.enable = true;
   };
 }

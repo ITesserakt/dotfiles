@@ -51,7 +51,7 @@
       hyprland
       # kitty
       niri
-      nix-index
+      # nix-index
       nix-search-tv
       noctalia-shell_v5
       noctalia_wallhaven
