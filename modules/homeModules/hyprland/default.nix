@@ -40,7 +40,7 @@
           # lua
           ''
             options = {
-              kitty = "${lib.getExe pkgs.kitty}",
+              terminal = "${lib.getExe pkgs.ghostty}",
               btop = "${lib.getExe pkgs.btop}",
               wpctl = "${pkgs.wireplumber}/bin/wpctl",
               brightnessctl = "${lib.getExe pkgs.brightnessctl}",
@@ -63,7 +63,7 @@
           in
           [
             (mkBind [ "SUPER" "3" ] ''hl.dsp.exec_cmd("${lib.getExe pkgs.kitty} -e ${lib.getExe pkgs.btop}")'')
-            (mkBind [ "SUPER" "4" ] ''hl.dsp.exec_cmd("${lib.getExe pkgs.kitty}")'')
+            (mkBind [ "SUPER" "4" ] ''hl.dsp.exec_cmd("${lib.getExe pkgs.ghostty}")'')
             (mkBindWithOpts "XF86AudioRaiseVolume"
               ''hl.dsp.exec_cmd("${pkgs.wireplumber}/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")''
               {
