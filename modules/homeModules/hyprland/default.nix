@@ -62,7 +62,7 @@
             };
           in
           [
-            (mkBind [ "SUPER" "3" ] ''hl.dsp.exec_cmd("${lib.getExe pkgs.kitty} -e ${lib.getExe pkgs.btop}")'')
+            (mkBind [ "SUPER" "3" ] ''hl.dsp.exec_cmd("${lib.getExe pkgs.ghostty} -e ${lib.getExe pkgs.btop}")'')
             (mkBind [ "SUPER" "4" ] ''hl.dsp.exec_cmd("${lib.getExe pkgs.ghostty}")'')
             (mkBindWithOpts "XF86AudioRaiseVolume"
               ''hl.dsp.exec_cmd("${pkgs.wireplumber}/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")''

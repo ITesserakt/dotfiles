@@ -31,6 +31,7 @@
         (self.meta.mkOverlay (
           { stable, ... }: {
             libreoffice-qt = stable.libreoffice-qt;
+            papers = stable.papers;
           }
         ))
       ];
@@ -92,6 +93,7 @@
         # ollama
         # graphite
         jetbrains-toolbox
+        luciole
       ];
       # zotero needs this
       nixpkgs.config.permittedInsecurePackages = [
