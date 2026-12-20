@@ -31,6 +31,8 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Build mac-air
+        env:
+          NIX_CONFIG: "access-tokens = github.com=${{ github.token }}"
         run: |
           nix build \
             --no-link \
