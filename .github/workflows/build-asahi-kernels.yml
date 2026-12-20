@@ -37,4 +37,5 @@ jobs:
           nix build \
             --no-link \
             --print-build-logs \
-            .#nixosConfigurations.mac-air.config.system.build.toplevel
+            .#nixosConfigurations.mac-air.config.boot.kernelPackages.kernel \
+            .#nixosConfigurations.mac-air.config.specialisation.fairydust.configuration.boot.kernelPackages.kernel
