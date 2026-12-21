@@ -8,11 +8,10 @@
           sshUser = "nixremote";
           systems = [
             "x86_64-linux"
-            "aarch64-linux"
           ];
           protocol = "ssh-ng";
-          maxJobs = 2;
-          speedFactor = 0.25;
+          speedFactor = 2;
+          maxJobs = 10;
           supportedFeatures = [
             "nixos-test"
             "kvm"
