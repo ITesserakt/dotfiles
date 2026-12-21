@@ -6,10 +6,28 @@
       lib,
       ...
     }:
-    let
-      hyprland-pkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
-    in
     {
+      nixpkgs.overlays = [
+        (
+          final: prev:
+          let
+            isAarch64-linux =
+              with prev.stdenv.hostPlatform;
+              isAarch64 && isLinux && prev.stdenv.buildPlatform.isAarch64;
+            crossPkgs = import inputs.hyprland.inputs.nixpkgs {
+              localSystem = "x86_64-linux";
+              crossSystem = "aarch64-linux";
+              overlays = [ inputs.hyprland.overlays.default ];
+            };
+          in
+          prev.lib.optionalAttrs isAarch64-linux {
+            hyprland = crossPkgs.hyprland;
+            xdg-desktop-portal-hyprland =
+              inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+          }
+        )
+      ];
+
       home.packages = with pkgs; [
         wl-clipboard
       ];
@@ -19,7 +37,7 @@
         portal = {
           enable = lib.mkForce true;
           configPackages = [
-            hyprland-pkgs.xdg-desktop-portal-hyprland
+            pkgs.xdg-desktop-portal-hyprland
           ];
           extraPortals = [
             pkgs.xdg-desktop-portal-gtk
@@ -31,8 +49,8 @@
 
       wayland.windowManager.hyprland = {
         enable = true;
-        package = hyprland-pkgs.hyprland;
-        portalPackage = hyprland-pkgs.xdg-desktop-portal-hyprland;
+        package = pkgs.hyprland;
+        portalPackage = pkgs.xdg-desktop-portal-hyprland;
         xwayland.enable = true;
         systemd.enable = true;
         configType = "lua";
@@ -62,7 +80,10 @@
             };
           in
           [
-            (mkBind [ "SUPER" "3" ] ''hl.dsp.exec_cmd("${lib.getExe pkgs.ghostty} -e ${lib.getExe pkgs.btop}")'')
+            (mkBind [
+              "SUPER"
+              "3"
+            ] ''hl.dsp.exec_cmd("${lib.getExe pkgs.ghostty} -e ${lib.getExe pkgs.btop}")'')
             (mkBind [ "SUPER" "4" ] ''hl.dsp.exec_cmd("${lib.getExe pkgs.ghostty}")'')
             (mkBindWithOpts "XF86AudioRaiseVolume"
               ''hl.dsp.exec_cmd("${pkgs.wireplumber}/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")''
