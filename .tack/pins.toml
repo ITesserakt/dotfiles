@@ -15,7 +15,7 @@ recomposable = true
 
 [inputs.asahi-linux_fairydust]
 url = "github:AsahiLinux/linux/fairydust"
-frozen = "db9cdf3dbac359ab05efc0acb7e9745e076a0de5"
+frozen = "31f16a7e405993631cefda7a90e7c902f105b5f5"
 type = "fetch"
 
 [inputs.devshell]
@@ -71,7 +71,7 @@ group = "general"
 [inputs.nixos-apple-silicon]
 url = "github:nix-community/nixos-apple-silicon"
 exclude_follow = ["*"]
-frozen = "6240823cc347dc471b2e900eafdf0253bd2f7e26"
+frozen = "e5d94979fb391482fa77bfc644cd4ead7cf256e8"
 group = "general"
 
 [inputs.nixos-box64-binfmt]
