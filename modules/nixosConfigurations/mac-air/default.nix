@@ -67,8 +67,8 @@
               kernel = buildLinux {
                 inherit stdenv lib;
                 pname = "linux-asahi-fairydust";
-                version = "7.3.8";
-                modDirVersion = "7.3.8";
+                version = "7.3.10";
+                modDirVersion = "7.3.10";
                 extraMeta.branch = "7.3";
 
                 src = inputs.asahi-linux_fairydust;
