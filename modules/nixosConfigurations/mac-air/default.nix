@@ -18,6 +18,7 @@
       filesystem
       # gaze
       hyprland
+      inshellah
       mac-air
       nh
       nix

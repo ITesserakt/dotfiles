@@ -13,6 +13,7 @@
     "home-manager": "github:nix-community/home-manager",
     "hyprland": "github:hyprwm/Hyprland",
     "import-tree": "github:vic/import-tree",
+    "inshellah": "github:manic-systems/inshellah",
     "mac-app-util": "github:hraban/mac-app-util",
     "microvm": "github:microvm-nix/microvm.nix",
     "nightly-nixpkgs": "github:NixOS/nixpkgs/master",
@@ -160,6 +161,15 @@
     "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110,
+    "public": true
+  },
+  "inshellah": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "inshellah",
+    "rev": "0126043a57e1c988b8b35fd441ebe6420b104dc3",
+    "narHash": "sha256-iK83TC9OfBOhOFYFqbSJCQ/vusGEc36ywD4iYL3P/jE=",
+    "lastModified": 1797868720,
     "public": true
   },
   "mac-app-util": {

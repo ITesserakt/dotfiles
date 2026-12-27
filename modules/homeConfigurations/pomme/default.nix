@@ -50,9 +50,8 @@
       gnome
       helix
       hyprland
-      # kitty
+      inshellah
       niri
-      # nix-index
       nix-search-tv
       noctalia-shell_v5
       noctalia_wallhaven
