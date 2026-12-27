@@ -21,6 +21,23 @@
       in
       overlay { inherit stable nightly; };
 
+    mkCrossPkgsFor =
+      {
+        localSystem ? "x86_64-linux",
+        crossSystem ? "aarch64-linux",
+        pkgs,
+        overlays ? [ ],
+      }:
+      final: prev:
+      let
+        crossPkgs = import prev.path {
+          inherit localSystem crossSystem overlays;
+        };
+      in
+      prev.lib.optionalAttrs (prev.stdenv.hostPlatform.system == crossSystem) (
+        { } // (pkgs crossPkgs crossSystem)
+      );
+
     mkNoctaliaPlugin =
       {
         name,

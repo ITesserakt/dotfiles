@@ -16,7 +16,7 @@
       # driftwm
       extra-substituters
       filesystem
-      # gaze
+      gaze
       hyprland
       inshellah
       mac-air
