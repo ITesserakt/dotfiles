@@ -221,9 +221,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nixos-apple-silicon",
-    "rev": "e5d94979fb391482fa77bfc644cd4ead7cf256e8",
-    "narHash": "sha256-3F4XxyfwtBX5C6ZOpkOx0mJPeWGlezrLqaQdBNxfeGI=",
-    "lastModified": 1798221530,
+    "rev": "c74322744e8e291a9c1c38f5046e2aed440e408a",
+    "narHash": "sha256-8eDmQyACiHBukyFAvLxDv2Tft/3tlbg97uqkv1PH2D0=",
+    "lastModified": 1798761689,
     "public": true
   },
   "nixos-box64-binfmt": {
@@ -246,10 +246,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1152040.dc6ea0273c33/nixexprs.tar.xz?lastModified=1798263493&rev=dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
-    "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
-    "narHash": "sha256-9Dq2kXFTMP0NRAIMPKDtOyJBb7jVfp2XY1SnJJqWc7g=",
-    "lastModified": 1798263493
+    "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1156100.2996381a2e5e/nixexprs.tar.xz?lastModified=1798699736&rev=2996381a2e5e795cb45c4fa0d24255d4684a71f1",
+    "rev": "2996381a2e5e795cb45c4fa0d24255d4684a71f1",
+    "narHash": "sha256-xpA8ir3sVXqt7lfQzqykfLnkrgjO+feMYSHRzS0PsX0=",
+    "lastModified": 1798699736
   },
   "noctalia": {
     "type": "github",

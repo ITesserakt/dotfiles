@@ -71,7 +71,7 @@ group = "general"
 [inputs.nixos-apple-silicon]
 url = "github:nix-community/nixos-apple-silicon"
 exclude_follow = ["*"]
-frozen = "e5d94979fb391482fa77bfc644cd4ead7cf256e8"
+frozen = "c74322744e8e291a9c1c38f5046e2aed440e408a"
 group = "general"
 
 [inputs.nixos-box64-binfmt]

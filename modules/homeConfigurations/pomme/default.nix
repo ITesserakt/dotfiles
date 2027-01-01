@@ -30,9 +30,9 @@
       overlays = [
         (self.meta.mkOverlay (
           { stable, nightly }: {
-            libreoffice-qt = stable.libreoffice-qt;
+            # libreoffice-qt = stable.libreoffice-qt;
             papers = stable.papers;
-            television = nightly.television;
+            # television = nightly.television;
           }
         ))
       ];
