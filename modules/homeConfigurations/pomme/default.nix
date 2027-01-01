@@ -29,9 +29,10 @@
       config.allowUnfree = true;
       overlays = [
         (self.meta.mkOverlay (
-          { stable, ... }: {
+          { stable, nightly }: {
             libreoffice-qt = stable.libreoffice-qt;
             papers = stable.papers;
+            television = nightly.television;
           }
         ))
       ];
@@ -88,7 +89,7 @@
         telegram-desktop
         zotero
         wf-recorder
-        self.packages.${pkgs.stdenv.hostPlatform.system}.balatro
+        # self.packages.${pkgs.stdenv.hostPlatform.system}.balatro
         # ollama
         # graphite
         jetbrains-toolbox

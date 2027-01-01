@@ -6,10 +6,12 @@
       nixpkgs.overlays = [
         (self.meta.mkCrossPkgsFor {
           pkgs = cross: system: {
-            hyprland = cross.hyprland;
+            # hyprland = cross.hyprland;
             xdg-desktop-portal-hyprland = inputs.hyprland.packages.${system}.xdg-desktop-portal-hyprland;
           };
-          overlays = [ inputs.hyprland.overlays.default ];
+          overlays = [
+            inputs.hyprland.overlays.default
+          ];
         })
       ];
 

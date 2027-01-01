@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 {
   flake.homeModules.hyprland =
     {
@@ -8,24 +8,13 @@
     }:
     {
       nixpkgs.overlays = [
-        (
-          final: prev:
-          let
-            isAarch64-linux =
-              with prev.stdenv.hostPlatform;
-              isAarch64 && isLinux && prev.stdenv.buildPlatform.isAarch64;
-            crossPkgs = import inputs.hyprland.inputs.nixpkgs {
-              localSystem = "x86_64-linux";
-              crossSystem = "aarch64-linux";
-              overlays = [ inputs.hyprland.overlays.default ];
-            };
-          in
-          prev.lib.optionalAttrs isAarch64-linux {
-            hyprland = crossPkgs.hyprland;
-            xdg-desktop-portal-hyprland =
-              inputs.hyprland.packages.${prev.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-          }
-        )
+        (self.meta.mkCrossPkgsFor {
+          pkgs = cross: system: {
+            # hyprland = cross.hyprland;
+            xdg-desktop-portal-hyprland = inputs.hyprland.packages.${system}.xdg-desktop-portal-hyprland;
+          };
+          overlays = [ inputs.hyprland.overlays.default ];
+        })
       ];
 
       home.packages = with pkgs; [
