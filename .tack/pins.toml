@@ -206,3 +206,6 @@ url = "github:nix-community/nix-index-database"
 
 [inputs.inshellah]
 url = "github:manic-systems/inshellah"
+
+[inputs.stable-home-manager]
+url = "github:nix-community/home-manager/release-26.11"

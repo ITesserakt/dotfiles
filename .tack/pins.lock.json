@@ -31,6 +31,7 @@
     "nvs": "github:jeff-hykin/nix_version_search_cli",
     "sddm-astronaut-theme": "github:Keyitdev/sddm-astronaut-theme",
     "spicetify-nix": "github:Gerg-L/spicetify-nix",
+    "stable-home-manager": "github:nix-community/home-manager/release-26.11",
     "stable-nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
     "stylix": "github:danth/stylix",
     "termplot": "github:identellica/termplot",
@@ -337,6 +338,15 @@
     "rev": "b2b934c6e904ef3dfb7096f5f3be625f5fe579f5",
     "narHash": "sha256-G25JXSMhw4XQcTREh7YWob7jAt6KvJ2tV8obz+8WPeQ=",
     "lastModified": 1798369371,
+    "public": true
+  },
+  "stable-home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "0a8b6a3c81b1f10d5a1647229df97e0fbf57a421",
+    "narHash": "sha256-KfJZkyUMtOu1ktSzQ5/lIkfHbPC+oCgNRpyiIbhRy8c=",
+    "lastModified": 1798732879,
     "public": true
   },
   "stable-nixpkgs": {
